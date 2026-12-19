@@ -7,140 +7,136 @@ from datetime import datetime, timezone, timedelta
 
 API_KEY = os.environ["GEMINI_API_KEY"]
 
-# Try lighter/faster models first to avoid 429 rate limits
 MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
     "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
 ]
 
-# Current date in IST (UTC+5:30)
 ist = timezone(timedelta(hours=5, minutes=30))
 now_ist = datetime.now(ist)
 date_label = now_ist.strftime("%d %b %Y")
 date_iso = now_ist.strftime("%Y-%m-%d")
 
-prompt = f"""Fetch the top 20 most important news stories for TODAY ({date_label}) in each of these 3 categories:
-1. "india": India Tech news tailored for youth. You MUST distribute the 20 items across these exact 11 category values:
-   - "Mobiles" (Viral & budget smartphone launches in India with INR price/specs)
-   - "SIM & Plans" (Jio, Airtel, Vi, BSNL tariffs, 5G plans & telecom updates)
-   - "AI & Apps" (Free AI tools, WhatsApp/Instagram features, India AI rollouts)
-   - "UPI & Cyber" (UPI/GPay/PhonePe payment rules, scam alerts, DigiLocker)
-   - "Gadgets" (Earbuds, smartwatches, student laptops, power banks)
-   - "Indian Startups" (Unicorn funding rounds, viral Indian apps like Zepto/Blinkit/Zomato, founder moves)
-   - "Gaming & Esports" (BGMI/Valorant tournaments, GTA/console updates, gaming phones)
-   - "Creator Tech" (Instagram algorithm updates, YouTube monetization, editing tools)
-   - "EV & Auto Tech" (Electric scooters like Ola/Ather/Bajaj, budget EV cars, car tech)
-   - "ISRO & Space" (Chandrayaan/Gaganyaan milestones, satellite launches, Skyroot/Agnikul)
-   - "Loot & Tech Sales" (Amazon/Flipkart flash deals, student discounts, free software giveaways)
-2. "world": Global Tech news (AI models, semiconductors, Apple/Google/Nvidia/OpenAI, consumer tech). Use short uppercase tags like "AI MODELS", "CHIPS", "BIG TECH", "CYBER", "HARDWARE".
-3. "geo": World Geopolitics news (major diplomatic shifts, trade/tariffs, global security, India foreign policy). Use short uppercase tags like "TRADE", "DIPLOMACY", "DEFENSE", "ENERGY", "GLOBAL".
-
-Strict rules:
-- Exactly 20 items in "india", 20 in "world", and 20 in "geo" (60 total).
-- Each item must have: "title" (max 11 words, crisp headline), "takeaway" (max 16 words, punchy key detail), and "tag" (exact category name).
-- Return ONLY valid JSON matching the schema."""
-
-payload = {
-    "contents": [{"parts": [{"text": prompt}]}],
-    "tools": [{"google_search": {}}],
-    "generationConfig": {
-        "responseMimeType": "application/json",
-        "responseSchema": {
-            "type": "OBJECT",
-            "properties": {
-                "india": {
-                    "type": "ARRAY",
-                    "items": {
-                        "type": "OBJECT",
-                        "properties": {
-                            "title": {"type": "STRING"},
-                            "takeaway": {"type": "STRING"},
-                            "tag": {"type": "STRING"}
-                        },
-                        "required": ["title", "takeaway", "tag"]
-                    }
-                },
-                "world": {
-                    "type": "ARRAY",
-                    "items": {
-                        "type": "OBJECT",
-                        "properties": {
-                            "title": {"type": "STRING"},
-                            "takeaway": {"type": "STRING"},
-                            "tag": {"type": "STRING"}
-                        },
-                        "required": ["title", "takeaway", "tag"]
-                    }
-                },
-                "geo": {
-                    "type": "ARRAY",
-                    "items": {
-                        "type": "OBJECT",
-                        "properties": {
-                            "title": {"type": "STRING"},
-                            "takeaway": {"type": "STRING"},
-                            "tag": {"type": "STRING"}
-                        },
-                        "required": ["title", "takeaway", "tag"]
-                    }
-                }
-            },
-            "required": ["india", "world", "geo"]
-        }
-    }
+SECTIONS = {
+    "india": f"""Fetch the top 20 India Tech news stories for TODAY ({date_label}) tailored for youth.
+Distribute across these exact tag values:
+"Mobiles", "SIM & Plans", "AI & Apps", "UPI & Cyber", "Gadgets", "Indian Startups",
+"Gaming & Esports", "Creator Tech", "EV & Auto Tech", "ISRO & Space", "Loot & Tech Sales".
+Rules: Exactly 20 items. "title" (max 11 words), "takeaway" (max 16 words), "tag" (exact category).
+Return ONLY valid JSON: {{"items": [{{"title": "...", "takeaway": "...", "tag": "..."}}]}}.""",
+    "world": f"""Fetch the top 20 Global Tech news stories for TODAY ({date_label}) (AI, chips, Big Tech, cyber, hardware).
+Use short uppercase tags like "AI MODELS", "CHIPS", "BIG TECH", "CYBER", "HARDWARE".
+Rules: Exactly 20 items. "title" (max 11 words), "takeaway" (max 16 words), "tag" (short uppercase).
+Return ONLY valid JSON: {{"items": [{{"title": "...", "takeaway": "...", "tag": "..."}}]}}.""",
+    "geo": f"""Fetch the top 20 World Geopolitics news stories for TODAY ({date_label}) (diplomacy, trade, tariffs, defense, energy).
+Use short uppercase tags like "TRADE", "DIPLOMACY", "DEFENSE", "ENERGY", "GLOBAL".
+Rules: Exactly 20 items. "title" (max 11 words), "takeaway" (max 16 words), "tag" (short uppercase).
+Return ONLY valid JSON: {{"items": [{{"title": "...", "takeaway": "...", "tag": "..."}}]}}.""",
 }
 
-def call_gemini(model_name, body_bytes):
+ITEM_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "items": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "title": {"type": "STRING"},
+                    "takeaway": {"type": "STRING"},
+                    "tag": {"type": "STRING"},
+                },
+                "required": ["title", "takeaway", "tag"],
+            },
+        }
+    },
+    "required": ["items"],
+}
+
+
+def post_gemini(model_name: str, prompt: str, use_search: bool) -> dict:
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": ITEM_SCHEMA,
+        },
+    }
+    if use_search:
+        payload["tools"] = [{"google_search": {}}]
+
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={API_KEY}"
     req = urllib.request.Request(
         url,
-        data=body_bytes,
+        data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
-        method="POST"
+        method="POST",
     )
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=90) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
-body_bytes = json.dumps(payload).encode("utf-8")
-result = None
 
-for model in MODELS:
-    for attempt in range(2):
-        try:
-            print(f"Trying {model} (attempt {attempt + 1})...")
-            result = call_gemini(model, body_bytes)
-            print(f"Success with {model}")
-            break
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="ignore")
-            print(f"{model} failed with HTTP {e.code}: {err_body[:300]}")
-            if e.code == 429 and attempt == 0:
-                time.sleep(10)
-                continue
-            break
-        except Exception as e:
-            print(f"{model} error: {e}")
-            break
-    if result is not None:
-        break
+def fetch_section(section_key: str, prompt: str) -> list | None:
+    for model in MODELS:
+        for use_search in (True, False):
+            mode = "search" if use_search else "no-search"
+            for attempt in range(2):
+                try:
+                    print(f"[{section_key}] Trying {model} ({mode}, attempt {attempt + 1})...")
+                    data = post_gemini(model, prompt, use_search)
+                    raw = data["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = json.loads(raw)
+                    items = parsed.get("items", [])
+                    if items:
+                        print(f"[{section_key}] Success via {model} ({mode}), got {len(items)} items.")
+                        return items[:20]
+                except urllib.error.HTTPError as e:
+                    body = e.read().decode("utf-8", errors="ignore")
+                    print(f"[{section_key}] HTTP {e.code} on {model} ({mode}): {body[:240]}")
+                    if e.code == 429:
+                        time.sleep(15 * (attempt + 1))
+                        continue
+                    break
+                except Exception as e:
+                    print(f"[{section_key}] Error on {model} ({mode}): {e}")
+                    break
+    return None
 
-if result is None:
-    raise RuntimeError("All Gemini models failed (rate limited or unavailable). Try again in a minute.")
 
-raw_text = result["candidates"][0]["content"]["parts"][0]["text"]
-parsed = json.loads(raw_text)
+existing = {}
+if os.path.exists("news.json"):
+    try:
+        with open("news.json", "r", encoding="utf-8") as f:
+            existing = json.load(f)
+    except Exception:
+        existing = {}
+
+results = {}
+any_fetched = False
+
+for key, prompt in SECTIONS.items():
+    fetched = fetch_section(key, prompt)
+    if fetched:
+        results[key] = fetched
+        any_fetched = True
+    else:
+        results[key] = existing.get(key, [])
+        print(f"[{section_key if False else key}] Keeping previous items due to rate limit.")
+    time.sleep(5)
+
+if not any_fetched:
+    raise RuntimeError("All sections hit 429/errors; check AI Studio quota & billing tier.")
 
 output = {
     "dateISO": date_iso,
     "dateLabel": date_label,
     "updatedAt": now_ist.strftime("%I:%M %p IST"),
-    "india": parsed["india"][:20],
-    "world": parsed["world"][:20],
-    "geo": parsed["geo"][:20]
+    "india": results["india"],
+    "world": results["world"],
+    "geo": results["geo"],
 }
 
 with open("news.json", "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
-print(f"Successfully generated news.json for {date_label}")
+print(f"Wrote news.json for {date_label}")
