@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0098D8" />
+  <title>QuickPulse — 60-Sec Youth Tech &amp; Geopolitics Headlines</title>
+  <style>
+    :root {
+      --dw-blue: #0098D8;
+      --dw-blue-dark: #007BB2;
+      --dw-sub-bar: #52B7E8;
+      --dw-yellow: #FFD400;
+      --dw-navy: #0B162C;
+      --dw-navy-card: #10203E;
+      --dw-navy-hover: #14274A;
+      --dw-divider: #203354;
+      --text-white: #FFFFFF;
+      --text-muted: #9EB3D0;
+      --text-dim: #738AA8;
+      --wa-green: #25D366;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #060D1A;
+      color: var(--text-white);
+      line-height: 1.4;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      background-color: var(--dw-navy);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* DW Top Cyan Header Bar */
+    .top-header {
+      background-color: var(--dw-blue);
+      height: 56px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dw-logo-circle {
+      width: 34px;
+      height: 34px;
+      border: 2.5px solid #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Yellow Live/Read Status Pill */
+    .status-pill {
+      background-color: var(--dw-yellow);
+      color: #081226;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #081226;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .icon-btn:active {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Lighter-Blue IN FOCUS Sub-Bar */
+    .focus-bar {
+      background-color: var(--dw-sub-bar);
+      color: #081226;
+      height: 42px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: sticky;
+      top: 56px;
+      z-index: 35;
+    }
+
+    .focus-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .focus-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0.85;
+      padding-right: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #081226;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      padding: 8px 4px;
+      position: relative;
+      opacity: 0.78;
+    }
+
+    .tab-btn.active {
+      font-weight: 800;
+      opacity: 1;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: #081226;
+    }
+
+    .focus-chevron {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: #081226;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+
+    /* Optional Keyword Search Bar */
+    .search-drawer {
+      background-color: #081226;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--dw-divider);
+      display: none;
+    }
+
+    .search-drawer.open {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      background-color: var(--dw-navy-card);
+      border: 1px solid var(--dw-divider);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    /* 11 India Tech Sub-Category Filter Strip */
+    .subfilter-bar {
+      background-color: #081226;
+      border-bottom: 1px solid var(--dw-divider);
+      padding: 9px 14px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .subfilter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subfilter-bar.hidden {
+      display: none;
+    }
+
+    .filter-pill {
+      background-color: var(--dw-navy-card);
+      color: var(--text-muted);
+      border: 1px solid var(--dw-divider);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background-color: var(--dw-blue);
+      color: #FFFFFF;
+      border-color: var(--dw-blue);
+    }
+
+    /* Read Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background-color: #081226;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--dw-yellow);
+      transition: width 0.25s ease;
+    }
+
+    /* Editorial Date & Utility Meta Strip */
+    .meta-strip {
+      padding: 10px 16px;
+      background-color: #081226;
+      border-bottom: 1px solid var(--dw-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .mark-all-link {
+      background: transparent;
+      border: none;
+      color: var(--dw-sub-bar);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    /* Lead #01 Hero Block (Text-Only, No Image) */
+    .hero-story {
+      padding: 22px 16px 20px;
+      background: linear-gradient(180deg, #102447 0%, var(--dw-navy) 100%);
+      border-bottom: 1px solid var(--dw-divider);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero-story.read {
+      opacity: 0.58;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .lead-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--dw-yellow);
+    }
+
+    .hero-title {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.4px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .hero-takeaway {
+      font-size: 15px;
+      line-height: 1.45;
+      color: #D2E1F5;
+      margin-bottom: 12px;
+    }
+
+    .story-meta-line {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Headlines #02 - #20 List Rows */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-row {
+      padding: 16px;
+      border-bottom: 1px solid var(--dw-divider);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .news-row:active {
+      background-color: var(--dw-navy-hover);
+    }
+
+    .news-row.read {
+      opacity: 0.55;
+    }
+
+    .row-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-headline {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .row-num {
+      color: var(--dw-sub-bar);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .row-takeaway {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .row-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .read-check {
+      color: var(--dw-yellow);
+      font-weight: 800;
+    }
+
+    .row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .row-chevron {
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background-color: var(--dw-navy-card);
+      border: 1px solid var(--dw-divider);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .mini-btn.wa {
+      color: var(--wa-green);
+      border-color: rgba(37, 211, 102, 0.35);
+    }
+
+    /* Bottom WhatsApp Digest Bar */
+    .digest-footer {
+      padding: 18px 16px 28px;
+      background-color: #081226;
+      border-top: 1px solid var(--dw-divider);
+      margin-top: auto;
+    }
+
+    .digest-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background-color: var(--dw-navy-card);
+      border: 1px solid var(--dw-divider);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .mode-opt {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .mode-opt.active {
+      background-color: var(--dw-blue);
+      color: #FFFFFF;
+    }
+
+    .digest-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .digest-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 12px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .digest-btn.copy {
+      background-color: var(--dw-blue);
+      color: #FFFFFF;
+    }
+
+    .digest-btn.whatsapp {
+      background-color: var(--wa-green);
+      color: #061A0E;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background-color: var(--dw-yellow);
+      color: #081226;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Cyan DW-Inspired Brand Header -->
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="dw-logo-circle">QP</div>
+        <span class="brand-title">QuickPulse</span>
+      </div>
+      <div class="header-actions">
+        <button class="status-pill" id="readCounterPill" title="Tap to toggle all read">
+          <span class="status-dot"></span>
+          <span id="readCounterText">0/20 Read</span>
+        </button>
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search headlines" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="reloadFeedBtn" aria-label="Reload daily feed" title="Reload Feed">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Lighter-Blue IN FOCUS Category Strip -->
+    <nav class="focus-bar" aria-label="News Sections">
+      <span class="focus-label">IN FOCUS</span>
+      <button class="tab-btn active" data-tab="india">India Tech</button>
+      <button class="tab-btn" data-tab="world">World Tech</button>
+      <button class="tab-btn" data-tab="geo">Geopolitics</button>
+      <button class="focus-chevron" id="nextTabBtn" title="Next section">&gt;</button>
+    </nav>
+
+    <!-- Read Progress Line -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Search Input Drawer -->
+    <div class="search-drawer" id="searchDrawer">
+      <input type="search" class="search-input" id="searchInput" placeholder="Filter headlines by keyword (e.g. Jio, Pixel, AI, Nvidia)..." />
+    </div>
+
+    <!-- 11 India Tech Sub-Category Filter Strip -->
+    <div class="subfilter-bar" id="indiaSubfilters"></div>
+
+    <!-- Date & Mark All Read Bar -->
+    <div class="meta-strip">
+      <span id="feedDateLabel">16 DEC 2026 • TOP 20 HEADLINES</span>
+      <button class="mark-all-link" id="markAllBtn">Mark all read</button>
+    </div>
+
+    <!-- Main Editorial Feed (Hero #1 + List #2-#20) -->
+    <main id="feedContainer"></main>
+
+    <!-- Bottom WhatsApp Digest Share Bar -->
+    <footer class="digest-footer">
+      <div class="digest-toggle-row">
+        <span>WhatsApp Group Digest Format</span>
+        <div class="mode-switch">
+          <button class="mode-opt active" data-mode="headlines">Headlines Only</button>
+          <button class="mode-opt" data-mode="full">+ Takeaways</button>
+        </div>
+      </div>
+      <div class="digest-buttons">
+        <button class="digest-btn copy" id="copyDigestBtn">Copy Top 20 Text</button>
+        <button class="digest-btn whatsapp" id="shareWaDigestBtn">Share on WhatsApp</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const INDIA_CATEGORIES = [
+      "All",
+      "Mobiles",
+      "SIM & Plans",
+      "AI & Apps",
+      "UPI & Cyber",
+      "Gadgets",
+      "Indian Startups",
+      "Gaming & Esports",
+      "Creator Tech",
+      "EV & Auto Tech",
+      "ISRO & Space",
+      "Loot & Tech Sales"
+    ];
+
+    // Built-in starter dataset (automatically replaced when daily news.json is present)
+    const FALLBACK_DATA = {
+      dateISO: "2026-12-16",
+      dateLabel: "16 DEC 2026",
+      updatedAt: "07:30 AM IST",
+      india: [
+        { title: "Lava Bold N4 5G & N4 Pro launch in India under ₹12,999", takeaway: "Brings 120Hz AMOLED display, Dimensity 7050 chip, and clean bloatware-free Android 16.", tag: "Mobiles" },
+        { title: "Telecom analysts project 12% mobile tariff hike in Q4 FY27", takeaway: "Jio, Airtel, and Vi expected to revise entry 5G recharge slabs early next year.", tag: "SIM & Plans" },
+        { title: "Meta rolls out Muse AI agent across WhatsApp in India", takeaway: "Lets users book Zomato orders, MakeMyTrip tickets, and Blinkit groceries inside chat.", tag: "AI & Apps" },
+        { title: "NPCI mandates biometric lock option for high-value UPI transfers", takeaway: "Adds extra fraud shield on GPay, PhonePe, and Paytm transactions above ₹5,000.", tag: "UPI & Cyber" },
+        { title: "Motorola Signature 27 goes on open sale across India", takeaway: "Packs Snapdragon 8 Elite Gen 6 processor with built-in Gemini Nano offline tools.", tag: "Mobiles" },
+        { title: "Jio launches Smart School cloud PC bundle for Indian students", takeaway: "Combines JioPC virtual desktop, managed Wi-Fi, and Embibe AI study modules.", tag: "SIM & Plans" },
+        { title: "Lenovo Yoga Tab Gen 2 debuts in India at ₹69,999", takeaway: "Features 4K 144Hz screen, 11,000mAh battery, and ₹5,000 instant student cashback.", tag: "Gadgets" },
+        { title: "Constl raises $60M to build AI-ready fiber backbone in India", takeaway: "360 ONE Asset leads funding round to connect hyperscale data centers nationwide.", tag: "Indian Startups" },
+        { title: "Krafton announces ₹2.5 crore BGMI Winter Invitational LAN finals", takeaway: "Top 24 Indian esports squads qualify for Bengaluru arena showdown next month.", tag: "Gaming & Esports" },
+        { title: "Instagram tests Hindi & Tamil AI voice dubbing for Indian Reels", takeaway: "Automatically syncs lip movements and regional tone for short-form creators.", tag: "Creator Tech" },
+        { title: "Ather Rizta S gets new 160km range battery variant in India", takeaway: "Priced at ₹1.18 lakh ex-showroom with WhatsApp turn-by-turn dash alerts.", tag: "EV & Auto Tech" },
+        { title: "ISRO completes cryogenic stage test for Gaganyaan uncrewed flight", takeaway: "C20 engine fired for 640 seconds at Mahendragiri ahead of Q1 2027 orbital mission.", tag: "ISRO & Space" },
+        { title: "Flipkart Year-End Tech Sale drops TWS earbuds under ₹999", takeaway: "Includes flash deals on boAt, Realme, and CMF Buds with extra UPI discounts.", tag: "Loot & Tech Sales" },
+        { title: "Vivo V80 FE 5G teased with 6,500mAh battery and Aura Light", takeaway: "Targets sub-₹25,000 youth camera segment with 50MP Sony IMX882 sensor.", tag: "Mobiles" },
+        { title: "TRAI enforces AI spam filter on all 140-series telemarketing calls", takeaway: "Blocks unregistered loan and promotional robocalls automatically across all SIMs.", tag: "SIM & Plans" },
+        { title: "DigiLocker adds instant college degree & marksheet verification API", takeaway: "Eliminates physical document attestation for campus placements and internships.", tag: "UPI & Cyber" },
+        { title: "Itel A300+ launches at ₹6,499 with 90Hz punch-hole screen", takeaway: "Brings 8GB dynamic RAM and 5,000mAh Type-C charging to entry-level buyers.", tag: "Mobiles" },
+        { title: "YouTube India lowers channel membership threshold for rising creators", takeaway: "Creators with 500 subscribers can now unlock paid badges and super chats.", tag: "Creator Tech" },
+        { title: "Skyroot Aerospace unveils Vikram-1 orbital payload slots for startups", takeaway: "Offers low-cost rideshare launches from Sriharikota for Indian student satellites.", tag: "ISRO & Space" },
+        { title: "Apple India & Samsung activate back-to-campus student store offers", takeaway: "Free AirPods or Galaxy Buds bundled on select MacBook and Galaxy Tab purchases.", tag: "Loot & Tech Sa
