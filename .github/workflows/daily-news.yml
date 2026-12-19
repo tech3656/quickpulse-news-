@@ -1,0 +1,33 @@
+name: Daily QuickPulse Gemini News
+
+on:
+  schedule:
+    - cron: '0 2 * * *'   # Runs daily at 7:30 AM IST
+  workflow_dispatch:       # Allows manual "Run workflow" button click anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch daily headlines via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python fetch_news.py
+
+      - name: Commit and push updated news.json
+        run: |
+          git config user.name "QuickPulse Bot"
+          git config user.email "actions@github.com"
+          git add news.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update daily headlines" && git push)
