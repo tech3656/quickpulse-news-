@@ -1,9 +1,18 @@
 import os
 import json
+import time
 import urllib.request
+import urllib.error
 from datetime import datetime, timezone, timedelta
 
 API_KEY = os.environ["GEMINI_API_KEY"]
+
+# Try lighter/faster models first to avoid 429 rate limits
+MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+]
 
 # Current date in IST (UTC+5:30)
 ist = timezone(timedelta(hours=5, minutes=30))
@@ -82,17 +91,42 @@ payload = {
     }
 }
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={API_KEY}"
+def call_gemini(model_name, body_bytes):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={API_KEY}"
+    req = urllib.request.Request(
+        url,
+        data=body_bytes,
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
-req = urllib.request.Request(
-    url,
-    data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json"},
-    method="POST"
-)
+body_bytes = json.dumps(payload).encode("utf-8")
+result = None
 
-with urllib.request.urlopen(req, timeout=90) as resp:
-    result = json.loads(resp.read().decode("utf-8"))
+for model in MODELS:
+    for attempt in range(2):
+        try:
+            print(f"Trying {model} (attempt {attempt + 1})...")
+            result = call_gemini(model, body_bytes)
+            print(f"Success with {model}")
+            break
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")
+            print(f"{model} failed with HTTP {e.code}: {err_body[:300]}")
+            if e.code == 429 and attempt == 0:
+                time.sleep(10)
+                continue
+            break
+        except Exception as e:
+            print(f"{model} error: {e}")
+            break
+    if result is not None:
+        break
+
+if result is None:
+    raise RuntimeError("All Gemini models failed (rate limited or unavailable). Try again in a minute.")
 
 raw_text = result["candidates"][0]["content"]["parts"][0]["text"]
 parsed = json.loads(raw_text)
