@@ -1,9 +1,3 @@
-Your pasted index.html was cut off mid-line inside FALLBACK_DATA ("Loot & Tech Sa), so the rest of world, geo, the helper functions, and the closing </script></body></html> tags were missing. That truncated script is what causes the blank dark screen.
-Below is the complete, fixed index.html with:
- * All 3 tabs (india, world, geo) intact and valid JSON/JS.
- * Safe news.json loading (only replaces FALLBACK_DATA if india, world, and geo are non-empty arrays).
- * Immediate initial render (renderSubfilters() + renderFeed()) so nothing is ever blank even before news.json loads.
- * HTML escaping for safe rendering.
 <!DOCTYPE html>
 <html lang="en">
 <head>
