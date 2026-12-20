@@ -645,6 +645,9 @@
       "Loot & Tech Sales"
     ];
 
+    const WHATSAPP_CHANNEL_NAME = "BHARAT TECH NEWS";
+    const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbEf14fHltY1wuSKWT05";
+
     const FALLBACK_DATA = {
       dateISO: "2026-12-19",
       dateLabel: "19 DEC 2026",
@@ -736,6 +739,26 @@
       geo: "Geopolitics"
     };
 
+    function getChannelFooter() {
+      return [
+        "━━━━━━━━━━━━━━━━━━",
+        `🇮🇳 ${WHATSAPP_CHANNEL_NAME}`,
+        "⚡ India's Technology. Your Daily Update.",
+        "📲 JOIN OUR WHATSAPP CHANNEL",
+        "Follow for daily technology updates:",
+        WHATSAPP_CHANNEL_URL,
+        "━━━━━━━━━━━━━━━━━━"
+      ].join("\n");
+    }
+
+    function appendChannelFooterOnce(messageText) {
+      const text = String(messageText || "").trimEnd();
+      if (text.includes(WHATSAPP_CHANNEL_URL)) {
+        return text;
+      }
+      return `${text}\n\n${getChannelFooter()}`;
+    }
+
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -823,7 +846,8 @@
     }
 
     function formatSingleWhatsApp(item, rank) {
-      return `*🔷 ${rank}. ${item.title}*\n→ ${item.takeaway}\n\n*⚡ Read in 60 secs on QuickPulse*`;
+      const base = `*🔷 ${rank}. ${item.title}*\n→ ${item.takeaway}`;
+      return appendChannelFooterOnce(base);
     }
 
     function buildFullDigestText() {
@@ -833,7 +857,7 @@
         : tabTitles[activeTab];
       const dateLabel = newsData.dateLabel || "TODAY";
 
-      const header = `*🔥 Today’s Top ${items.length} ${label} Headlines – ${dateLabel}*\n* `;
+      const header = `*🔥 Today’s Top ${items.length} ${label} Headlines – ${dateLabel}*`;
       const body = items.map((item, i) => {
         if (digestMode === "full") {
           return `*🔷 ${i + 1}. ${item.title}*\n→ ${item.takeaway}`;
@@ -841,16 +865,17 @@
         return `*🔷 ${i + 1}. ${item.title}*`;
       }).join("\n\n");
 
-      return `${header}\n${body}\n\n\n*⚡ Read in 60 secs on QuickPulse*`;
+      return appendChannelFooterOnce(`${header}\n\n${body}`);
     }
 
     async function copyText(text, successMsg) {
+      const finalText = appendChannelFooterOnce(text);
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(finalText);
         showToast(successMsg);
       } catch {
         const ta = document.createElement("textarea");
-        ta.value = text;
+        ta.value = finalText;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
@@ -1057,11 +1082,9 @@
       window.open(url, "_blank", "noopener");
     });
 
-    // Render starter feed immediately, then try loading live news.json
     renderSubfilters();
     renderFeed();
     loadDailyNewsJson(false);
   </script>
 </body>
 </html>
-
