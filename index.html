@@ -649,8 +649,8 @@
     const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbEf14fHltY1wuSKWT05";
 
     const FALLBACK_DATA = {
-      dateISO: "2026-12-19",
-      dateLabel: "19 DEC 2026",
+      dateISO: "2026-12-21",
+      dateLabel: "21 Dec 2026",
       updatedAt: "07:30 AM IST",
       india: [
         { title: "Lava Bold N4 5G & N4 Pro launch in India under ₹12,999", takeaway: "Brings 120Hz AMOLED display, Dimensity 7050 chip, and clean bloatware-free Android 16.", tag: "Mobiles" },
@@ -741,13 +741,12 @@
 
     function getChannelFooter() {
       return [
-        "━━━━━━━━━━━━━━━━━━",
-        `🇮🇳 ${WHATSAPP_CHANNEL_NAME}`,
-        "⚡ India's Technology. Your Daily Update.",
-        "📲 JOIN OUR WHATSAPP CHANNEL",
-        "Follow for daily technology updates:",
-        WHATSAPP_CHANNEL_URL,
-        "━━━━━━━━━━━━━━━━━━"
+        "╔═════════════════════════════╗",
+        `║ 🇮🇳 ${WHATSAPP_CHANNEL_NAME}         ║`,
+        "║ 📲 JOIN OUR WHATSAPP CHANNEL║",
+        "║ Daily tech updates:         ║",
+        "╚═════════════════════════════╝",
+        WHATSAPP_CHANNEL_URL
       ].join("\n");
     }
 
@@ -855,9 +854,17 @@
       const label = activeTab === "india" && activeSubCategory !== "All"
         ? `India Tech (${activeSubCategory})`
         : tabTitles[activeTab];
-      const dateLabel = newsData.dateLabel || "TODAY";
+      const dateLabel = newsData.dateLabel || "21 Dec 2026";
+      const upperLabel = String(label).toUpperCase();
 
-      const header = `*🔥 Today’s Top ${items.length} ${label} Headlines – ${dateLabel}*`;
+      const header = [
+        "╔═════════════════════════════╗",
+        `║ 🇮🇳 ${upperLabel} • TOP ${items.length} ⚡`,
+        `║     📅 ${dateLabel}`,
+        "╚═════════════════════════════╝",
+        "*INDIAN TECH NEWS DAILY*"
+      ].join("\n");
+
       const body = items.map((item, i) => {
         if (digestMode === "full") {
           return `*🔷 ${i + 1}. ${item.title}*\n→ ${item.takeaway}`;
