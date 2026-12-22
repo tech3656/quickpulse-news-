@@ -1,7 +1,7 @@
 {
-  "dateISO": "2026-12-21",
-  "dateLabel": "21 Dec 2026",
-  "updatedAt": "08:21 AM IST",
+  "dateISO": "2026-12-22",
+  "dateLabel": "22 Dec 2026",
+  "updatedAt": "08:19 AM IST",
   "india": [
     {
       "title": "Nothing Phone 4 Launches in India With Holographic Glyph Interface",
@@ -208,104 +208,104 @@
   ],
   "geo": [
     {
-      "title": "US and China Announce Major Tariff Reductions on Green Tech",
-      "takeaway": "Both nations agreed to lower trade barriers for solar panels and electric vehicle batteries.",
+      "title": "EU and Mercosur Finalize Historic Landmark Free Trade Pact",
+      "takeaway": "The accord eliminates industrial tariffs after decades of contentious agricultural negotiations.",
       "tag": "TRADE"
     },
     {
-      "title": "NATO Reinforces Eastern Flank with New Missile Defense Systems",
-      "takeaway": "The alliance deployed advanced interceptors to Poland and the Baltic states amid rising tensions.",
+      "title": "US Imposes Stricter Semiconductor Export Controls on Advanced AI Hardware",
+      "takeaway": "New curbs expand technical thresholds to limit dual-use chips destined for strategic competitors.",
+      "tag": "TRADE"
+    },
+    {
+      "title": "NATO Unveils Coordinated Rapid Arctic Defense Deployment Strategy",
+      "takeaway": "Member states pledge joint surveillance assets to protect critical northern sea corridors.",
       "tag": "DEFENSE"
     },
     {
-      "title": "OPEC Plus Unexpectedly Cuts Oil Production Starting Next Month",
-      "takeaway": "Member states agreed to reduce output by one million barrels daily to stabilize prices.",
+      "title": "China and ASEAN Advance South China Sea Maritime Code Negotiations",
+      "takeaway": "Regional diplomats report preliminary progress on binding conflict prevention protocols for disputed waters.",
+      "tag": "DIPLOMACY"
+    },
+    {
+      "title": "OPEC+ Maintains Crude Output Cuts Through Mid-Year Strategy Review",
+      "takeaway": "Energy ministers extend voluntary supply reductions to stabilize fluctuating international energy markets.",
       "tag": "ENERGY"
     },
     {
-      "title": "EU and Mercosur Finalize Historic Free Trade Agreement After Decades",
-      "takeaway": "The massive pact creates one of the largest economic zones in global commerce.",
-      "tag": "TRADE"
-    },
-    {
-      "title": "Emergency Climate Summit Concludes with Binding Emissions Reduction Pledges",
-      "takeaway": "World leaders signed a new treaty to accelerate the transition away from fossil fuels.",
-      "tag": "GLOBAL"
-    },
-    {
-      "title": "India and Pakistan Resume High Level Diplomatic Talks in Geneva",
-      "takeaway": "Envoys met to discuss border security measures and regional economic cooperation.",
-      "tag": "DIPLOMACY"
-    },
-    {
-      "title": "Japan Approves Significant Defense Budget Hike for the Coming Year",
-      "takeaway": "Tokyo aims to strengthen deterrence capabilities in response to regional security challenges.",
+      "title": "Japan and South Korea Expand Bilateral Missile Defense Data Sharing",
+      "takeaway": "Real-time intelligence sharing enhances collective deterrence against rising ballistic threats across East Asia.",
       "tag": "DEFENSE"
     },
     {
-      "title": "Global Semiconductor Alliance Formed to Secure Critical Supply Chains",
-      "takeaway": "Major tech economies pooled resources to prevent future chip shortages and trade bottlenecks.",
+      "title": "India and United Kingdom Sign Long-Awaited Bilateral Trade Agreement",
+      "takeaway": "The comprehensive pact significantly lowers tariffs on key manufactured goods and premium services.",
       "tag": "TRADE"
     },
     {
-      "title": "Middle East Peace Initiative Gains Momentum Through Regional Mediation",
-      "takeaway": "Several nations joined a diplomatic framework aimed at long term stability and reconstruction.",
-      "tag": "DIPLOMACY"
+      "title": "African Union Establishes Framework for Continental Critical Minerals Coalition",
+      "takeaway": "Resource-rich nations aim to negotiate collective refining standards and export tariffs globally.",
+      "tag": "GLOBAL"
     },
     {
-      "title": "Trans-Saharan Pipeline Project Secures Multi Billion Dollar Financing",
-      "takeaway": "New energy corridor will supply natural gas from West Africa to European markets.",
+      "title": "Saudi Arabia Inks Strategic Renewable Energy Partnership with European Union",
+      "takeaway": "Cross-continental green hydrogen infrastructure projects will receive multi-billion-euro co-financing commitments.",
       "tag": "ENERGY"
     },
     {
-      "title": "United Nations Security Council Passes Resolution on Cyber Warfare",
-      "takeaway": "New international standards established to protect critical infrastructure from state sponsored attacks.",
-      "tag": "GLOBAL"
-    },
-    {
-      "title": "South American Nations Sign Comprehensive Regional Defense Pact",
-      "takeaway": "Signatories pledged mutual aid and joint maritime patrols against transnational crime syndicates.",
+      "title": "Washington and Manila Finalize Expanded Joint Coast Guard Patrol Agreement",
+      "takeaway": "Enhanced patrols bolster deterrence and maritime domain awareness across critical Indo-Pacific routes.",
       "tag": "DEFENSE"
     },
     {
-      "title": "New Global Carbon Border Tax Takes Effect for Major Importers",
-      "takeaway": "Industrial exporters face strict tariffs based on the carbon footprint of their products.",
-      "tag": "TRADE"
-    },
-    {
-      "title": "African Union Mediates Territorial Dispute in the Horn of Africa",
-      "takeaway": "Diplomats successfully negotiated a demilitarized zone along the contested border region.",
-      "tag": "DIPLOMACY"
-    },
-    {
-      "title": "Nordic Countries Expand Joint Airspace Defense Command Operations",
-      "takeaway": "Sweden, Norway, Finland, and Denmark integrated radar networks for enhanced regional security.",
-      "tag": "DEFENSE"
-    },
-    {
-      "title": "Global Liquefied Natural Gas Markets Surge Amid Supply Disruptions",
-      "takeaway": "Asian and European importers competed for spot cargoes following technical outages at terminals.",
+      "title": "Brazil and Argentina Launch Coordinated Cross-Border Clean Energy Transmission Grid",
+      "takeaway": "Interconnected power grids will balance regional renewable generation during peak industrial demand periods.",
       "tag": "ENERGY"
     },
     {
-      "title": "G20 Nations Agree on Debt Relief Framework for Developing Economies",
-      "takeaway": "Finance ministers finalized a restructured repayment plan to prevent sovereign default crises.",
-      "tag": "GLOBAL"
+      "title": "UN Security Council Convenes Emergency Session Over Red Sea Navigation",
+      "takeaway": "Global powers debate unified international maritime task forces to secure vital shipping lanes.",
+      "tag": "DIPLOMACY"
     },
     {
-      "title": "ASEAN Trade Ministers Sign Digital Economy Framework Agreement",
-      "takeaway": "The accord standardizes cross border e-commerce regulations across ten Southeast Asian nations.",
+      "title": "South Korea Signs Multi-Billion Howitzer Defense Deal with Poland",
+      "takeaway": "Warsaw expands its heavy artillery inventory through rapid-delivery procurement channels and localized production.",
+      "tag": "DEFENSE"
+    },
+    {
+      "title": "United States Adjusts Steel and Aluminum Tariffs for Key Allies",
+      "takeaway": "Adjusted quota frameworks replace previous punitive duties to alleviate transatlantic trade friction.",
       "tag": "TRADE"
     },
     {
-      "title": "Pacific Island Forum Secures Climate Security and Maritime Accord",
-      "takeaway": "Partner nations pledged naval assistance and infrastructure funding to combat rising sea levels.",
+      "title": "Kazakhstan Diverts Substantial Oil Exports Through Trans-Caspian Transport Corridor",
+      "takeaway": "Central Asian producers bypass traditional routes to safeguard direct access to European markets.",
+      "tag": "ENERGY"
+    },
+    {
+      "title": "France and Germany Unveil Shared European Defense Procurement Roadmap",
+      "takeaway": "Joint funding targets standardized munitions production and autonomous air-defense platforms across Europe.",
+      "tag": "DEFENSE"
+    },
+    {
+      "title": "Gulf Cooperation Council Explores Free Trade Mechanism with Mercosur",
+      "takeaway": "Discussions center on eliminating tariffs on agricultural commodities and petrochemical derivatives.",
+      "tag": "TRADE"
+    },
+    {
+      "title": "Global Climate Summit Negotiators Agree on Resilient Adaptation Fund Structure",
+      "takeaway": "Wealthy states commit baseline liquidity to shield vulnerable developing economies from climate devastation.",
       "tag": "GLOBAL"
     },
     {
-      "title": "Bilateral Summit Restores Ambassadorial Ties Between Rival States",
-      "takeaway": "Full diplomatic relations resumed following successful backchannel negotiations facilitated by Oman.",
+      "title": "Turkey Mediates High-Stakes Black Sea Grain Transit Safety Negotiations",
+      "takeaway": "Maritime corridors receive renewed safety pledges to keep essential agricultural commerce flowing steadily.",
       "tag": "DIPLOMACY"
+    },
+    {
+      "title": "Australia Boosts Domestic Critical Minerals Processing with Strategic Allied Subsidies",
+      "takeaway": "New incentives counter concentrated supply chains by funding local rare earth separation facilities.",
+      "tag": "GLOBAL"
     }
   ]
 }
